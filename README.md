@@ -13,9 +13,9 @@ Build a simple Laravel application that demonstrates:
 
 Make sure you have installed:
 
-* PHP (>= 8.x)
+* PHP (>= 8.2)
 * Composer
-* Laravel
+* Laravel 12+
 * Database (MySQL or SQLite)
 
 ---
@@ -25,6 +25,9 @@ Make sure you have installed:
 ```bash
 composer create-project laravel/laravel scheduler-queue-demo
 cd scheduler-queue-demo
+
+# For Laravel 12+, make sure you have the latest version
+composer update
 ```
 
 ---
@@ -112,21 +115,19 @@ storage/logs/laravel.log
 Open:
 
 ```
-app/Console/Kernel.php
+routes/console.php
 ```
 
 Add:
 
 ```php
-protected function schedule(Schedule $schedule)
-{
-    $schedule->call(function () {
-        \Log::info("Scheduler running...");
+use Illuminate\Support\Facades\Schedule;
+use App\Jobs\SendEmailJob;
 
-        \App\Jobs\SendEmailJob::dispatch();
-
-    })->everyMinute();
-}
+Schedule::call(function () {
+    \Log::info("Scheduler running...");
+    SendEmailJob::dispatch();
+})->everyMinute();
 ```
 
 ---
